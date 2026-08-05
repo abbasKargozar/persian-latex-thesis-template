@@ -1,0 +1,100 @@
+% !TeX TS-program = txs:///latexmk/{ -xe -interaction=nonstopmode -synctex=1 }
+% !TeX program = xelatex
+% !BIB program = biber
+\documentclass[a4paper,14pt,oneside]{extbook}
+% درصورتی که خروجی چاپی تهیه می‌کنید oneside را به twoside تغییر دهید.
+
+\input{../Preamble/packages}
+\input{../Preamble/setting}
+\input{../Preamble/command}
+
+%==================================================
+% جهت چک کردن سایز فونت‌ها می‌توانید این بخش را موقتا از حالت کامنت خارج کنید:
+
+%\makeatletter
+% چاپ خودکار سایز فونت در ابتدای هر پاراگراف
+%\AddToHook{para/begin}{\textcolor{red}{[\f@size pt] }}
+%\makeatother
+
+
+%==================================================
+
+\begin{document}
+% شماره گذاری صورت نمی‌گیرد (مطابق با شیوه نامه دانشگاه)
+	\input{../FirstPages/NotNum/PerCover.tex}
+	\input{../FirstPages/NotNum/Besmellah.tex}
+	\input{../FirstPages/NotNum/DeclarationPage.tex}
+	\input{../FirstPages/NotNum/AIDeclarationPage.tex}
+	\input{../FirstPages/NotNum/Dedicated.tex}
+	\input{../FirstPages/NotNum/Acknowledgements.tex}
+	\input{../FirstPages/NotNum/Abstract.tex}
+
+	% شروع شماره گذاری با حروف ابجد (مطابق شیوه نامه دانشگاه)
+	\frontmatter
+	% تبدیل آ به الف
+	\SetAlefAbjad
+	
+	\ShowFirstPageNumber
+	
+	
+	
+	\tableofcontents
+	
+	\listoftables
+	
+	\listoffigures
+	%=============================================
+	%
+	%=============================================
+	
+	\input{../FirstPages/Numeric/Symbols.tex}
+	\printsymb
+	
+	
+	\mainmatter
+	% عدم شماره گذاری صفحه عنوان فصل (مطابق شیوه نامه)
+	\HideFirstPageNumber
+	
+		\input{../Chapter/chapter001.tex}
+		
+		\input{../Chapter/chapter002.tex}
+		
+		\input{../Chapter/chapter003.tex}
+
+		\input{../Chapter/chapter004.tex}
+		
+		\input{../Chapter/chapter005.tex}
+		% منابع فارسی و انگلیسی
+	
+		\printAIOref
+		
+		
+		\clearpage
+		%\appendix
+		\setupAppendices
+		\chapter{جدول تست ساده}
+
+		\input{../Tables/Appendix/A/TableA.tex}
+
+
+		
+	
+	\backmatter
+	% داخل [] یک عدد مناسب برای انتخاب تعداد ستون‌ها قرار دهید
+	\printIndex[2]
+	
+	% واژه نامه فارسی به انگلیسی 
+	\clearpage
+	\input{../Glossary/Perglossary.tex}
+	\printFaEnWord  %در شیوه نامه نیامده 
+	% واژه نامه انگلیسی به فارسی
+	\clearpage
+	\input{../Glossary/Englossary.tex}
+	\printEnFaWord  % در شیوه نامه نیامده
+	% چکیده و طراحی جلد انگلیسی
+	\input{../EndPages/EnAbstract/EnAbstract.tex}
+	\input{../EndPages/EnCover/EnCover.tex}
+
+	
+
+\end{document}

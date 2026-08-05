@@ -1,0 +1,75 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dictionary}[2026/07/26 Custom English-Persian Dictionary]
+
+\RequirePackage{expl3}
+\RequirePackage{xparse}
+
+\ExplSyntaxOn
+
+% ۱. تعریف لیست‌ها (Sequences) برای ذخیره کلمات
+\seq_new:N \g_dict_fa_en_seq
+\seq_new:N \g_dict_en_fa_seq
+
+% ۲. دستور اضافه کردن کلمه فارسی به انگلیسی
+\NewDocumentCommand{\AddFaEnWord}{ m m }
+{
+	% کلمات را با یک علامت جداکننده (|) در لیست ذخیره می‌کنیم
+	\seq_gput_right:Nn \g_dict_fa_en_seq { #1 | #2 }
+}
+
+% ۳. دستور اضافه کردن کلمه انگلیسی به فارسی
+\NewDocumentCommand{\AddEnFaWord}{ m m }
+{
+	\seq_gput_right:Nn \g_dict_en_fa_seq { #1 | #2 }
+}
+
+% --- توابع کمکی برای چاپ ظاهر واژه‌نامه (نقطه‌چین و چپ‌چین/راست‌چین) ---
+\cs_new:Npn \__dict_print_fa_en_item:w #1 | #2 \q_stop
+{
+	\noindent #1 ~ \dotfill ~ \lr{#2} \par
+}
+
+\cs_new:Npn \__dict_print_en_fa_item:w #1 | #2 \q_stop
+{
+	\noindent \lr{#1} ~ \dotfill ~ #2 \par
+}
+
+% ۴. دستور چاپ واژه‌نامه فارسی به انگلیسی
+\NewDocumentCommand{\printFaEnWord}{}
+{
+	\section*{واژه‌نامه~فارسی~به~انگلیسی}
+	% الفبایی کردن لیست
+	\seq_sort:Nn \g_dict_fa_en_seq
+	{
+		\str_compare:nNnTF { ##1 } > { ##2 }
+		{ \sort_return_swapped: }
+		{ \sort_return_same: }
+	}
+	
+	% چاپ تک‌تک آیتم‌ها
+	\seq_map_inline:Nn \g_dict_fa_en_seq
+	{
+		\__dict_print_fa_en_item:w ##1 \q_stop
+	}
+}
+
+% ۵. دستور چاپ واژه‌نامه انگلیسی به فارسی
+\NewDocumentCommand{\printEnFaWord}{}
+{
+	\section*{واژه‌نامه~انگلیسی~به~فارسی}
+	% الفبایی کردن لیست
+	\seq_sort:Nn \g_dict_en_fa_seq
+	{
+		\str_compare:nNnTF { ##1 } > { ##2 }
+		{ \sort_return_swapped: }
+		{ \sort_return_same: }
+	}
+	
+	% چاپ تک‌تک آیتم‌ها
+	\seq_map_inline:Nn \g_dict_en_fa_seq
+	{
+		\__dict_print_en_fa_item:w ##1 \q_stop
+	}
+}
+
+\ExplSyntaxOff

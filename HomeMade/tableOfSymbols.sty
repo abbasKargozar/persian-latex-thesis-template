@@ -1,0 +1,55 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{tableOfSymbols}[2026/07/23 Alternative for nomencl]
+
+\RequirePackage{expl3}
+\RequirePackage{xparse}
+
+\ExplSyntaxOn
+
+\seq_new:N \g_symb_items_seq
+\iow_new:N \g_symb_file_iow
+
+\cs_new_protected:Npn \__symb_item:nn #1 #2
+{
+	\seq_put_right:Nn \g_symb_items_seq { {#1} {#2} }
+}
+
+
+
+\cs_set_eq:NN \SymbolItemInternal \__symb_item:nn
+
+\ExplSyntaxOff
+
+\IfFileExists{symb.tex}{\input{symb.tex}}{}
+\ExplSyntaxOn
+
+\iow_open:Nn \g_symb_file_iow {symb.tex}
+
+\AtEndDocument{
+	\iow_close:N \g_symb_file_iow
+}
+
+\NewDocumentCommand{\addsymb}{m m}{
+
+	\iow_now:Nn \g_symb_file_iow  {\SymbolItemInternal {#1}{#2}}
+}
+
+\NewDocumentCommand{\printsymb}{}{
+	\clearpage 
+	
+	\seq_sort:Nn \g_symb_items_seq {
+		\str_compare:nNnTF { \use_i:nn ##1 } < { \use_i:nn ##2 }
+		{ \sort_return_same: } { \sort_return_swapped: }
+	}
+	
+
+	\section*{\rl{فهرست~علامت‌ها~و~نشانه‌ها}}
+	
+	\seq_map_inline:Nn \g_symb_items_seq {
+		\noindent
+		
+		\lr{\textbf{ \use_i:nn ##1 }} \dotfill \use_ii:nn ##1 \par
+	}
+}
+
+\ExplSyntaxOff

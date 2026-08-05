@@ -1,0 +1,168 @@
+\RequirePackage{expl3}
+\RequirePackage{multicol}
+\ProvidesExplPackage {subjectindex} {2026/07/31} {1.3} {Bilingual Custom Native Index Package}
+
+% ۱. تعریف متغیرها برای دو زبان
+\prop_new:N \g_subjectindex_fa_prop
+\prop_new:N \g_subjectindex_en_prop
+\seq_new:N \l_subjectindex_fa_keys_seq
+\seq_new:N \l_subjectindex_en_keys_seq
+
+% ۲. تابع ثبت اطلاعات در حافظه
+\cs_new_protected:Npn \subjectindex_register:nnn #1#2#3
+{
+	\str_if_eq:nnTF {#1} {en}
+	{
+		\prop_if_in:NnTF \g_subjectindex_en_prop {#2}
+		{
+			\prop_get:NnN \g_subjectindex_en_prop {#2} \l_tmpa_tl
+			\tl_if_in:NnF \l_tmpa_tl {#3}
+			{ \prop_gput:Nnx \g_subjectindex_en_prop {#2} { \l_tmpa_tl , ~ #3 } }
+		}
+		{ \prop_gput:Nnn \g_subjectindex_en_prop {#2} {#3} }
+	}
+	{
+		\prop_if_in:NnTF \g_subjectindex_fa_prop {#2}
+		{
+			\prop_get:NnN \g_subjectindex_fa_prop {#2} \l_tmpa_tl
+			\tl_if_in:NnF \l_tmpa_tl {#3}
+			{ \prop_gput:Nnx \g_subjectindex_fa_prop {#2} { \l_tmpa_tl , ~ #3 } }
+		}
+		{ \prop_gput:Nnn \g_subjectindex_fa_prop {#2} {#3} }
+	}
+}
+
+% --- ترفند حل خطا: خنثی کردن دستور قدیمی در فایل‌های aux پاک‌نشده ---
+\NewDocumentCommand{\subjectindexAuxRegister}{ m m }{} 
+
+% واسط جدید فایل aux با نام متفاوت برای جلوگیری از تداخل
+\NewDocumentCommand{\SubjectIndexRegisterAux}{ m m m }
+{
+	\subjectindex_register:nnn { #1 } { #2 } { #3 }
+}
+
+% ۳. دستور نوشتن در فایل aux 
+\cs_new_protected:Npn \subjectindex_write_aux:nn #1#2
+{
+	\protected@write \@auxout { }
+	{
+		\string\SubjectIndexRegisterAux {#1} {#2} { \thepage }
+	}
+}
+
+% ۴. دستورات کاربری (اصلاح نمایش واژگان انگلیسی در متن با استفاده از \lr)
+\NewDocumentCommand{\AddIndex}{ m }
+{
+	#1
+	\subjectindex_write_aux:nn {fa} {#1}
+}
+\NewDocumentCommand{\IndexOnly}{ m }
+{
+	\subjectindex_write_aux:nn {fa} {#1}
+}
+
+\NewDocumentCommand{\AddIndexEn}{ m }
+{
+	\lr{#1} % اصلاح مشکل مربع‌های توخالی در بدنه متن فارسی
+	\subjectindex_write_aux:nn {en} {#1}
+}
+\NewDocumentCommand{\IndexOnlyEn}{ m }
+{
+	\subjectindex_write_aux:nn {en} {#1}
+}
+
+% ۵. توابع کمکی برای فرمت‌دهی و چاپ لیست (تفکیک فارسی و انگلیسی)
+\cs_new_protected:Npn \subjectindex_print_list_fa:Nn #1#2
+{
+	\seq_clear:N #2
+	\prop_map_inline:Nn #1 { \seq_put_right:Nn #2 {##1} }
+	
+	\seq_sort:Nn #2
+	{
+		\str_compare:nNnTF {##1} > {##2}
+		{ \sort_return_swapped: } { \sort_return_same: }
+	}
+	
+	\noindent
+	\begin{list}{}{
+			\setlength{\leftmargin}{0pt}
+			\setlength{\rightmargin}{0pt}
+			\setlength{\itemindent}{0pt}
+			\setlength{\parsep}{4pt}
+		}
+		\seq_map_inline:Nn #2
+		{
+			\prop_get:NnN #1 {##1} \l_tmpa_tl
+			\item \textbf{##1} \dotfill ~ \l_tmpa_tl
+		}
+	\end{list}
+}
+
+\cs_new_protected:Npn \subjectindex_print_list_en:Nn #1#2
+{
+	\seq_clear:N #2
+	\prop_map_inline:Nn #1 { \seq_put_right:Nn #2 {##1} }
+	
+	\seq_sort:Nn #2
+	{
+		\str_compare:nNnTF {##1} > {##2}
+		{ \sort_return_swapped: } { \sort_return_same: }
+	}
+	
+	\noindent
+	\begin{LTR}
+		\begin{list}{}{
+				\setlength{\leftmargin}{0pt}
+				\setlength{\rightmargin}{0pt}
+				\setlength{\itemindent}{0pt}
+				\setlength{\parsep}{4pt}
+			}
+			\seq_map_inline:Nn #2
+			{
+				\prop_get:NnN #1 {##1} \l_tmpa_tl
+				\item \lr{\textbf{##1}} \dotfill ~ \l_tmpa_tl
+			}
+		\end{list}
+	\end{LTR}
+}
+
+% ۶. دستور نهایی چاپ نمایه (اصلاح پیش‌فرض دو ستونه و مدیریت آرگومان خالی)
+\NewDocumentCommand{\printIndex}{ O{2} }
+{
+	% اگر آرگومان خالی یا سفید بود، مقدار پیش‌فرض را 2 قرار بده
+	\tl_if_blank:nTF {#1}
+	{ \tl_set:Nn \l_tmpa_tl {2} }
+	{ \tl_set:Nn \l_tmpa_tl {#1} }
+	
+	% بررسی اینکه آیا حداقل یکی از نمایه‌ها داده‌ای دارد یا خیر
+	\bool_if:nF { \prop_if_empty_p:N \g_subjectindex_fa_prop && \prop_if_empty_p:N \g_subjectindex_en_prop }
+	{
+		% --- چاپ نمایه فارسی ---
+		\prop_if_empty:NF \g_subjectindex_fa_prop
+		{
+			\section*{نمایه~فارسی}
+			\int_compare:nNnTF {\l_tmpa_tl} > {1} { \begin{multicols}{\l_tmpa_tl} } { }
+				
+				\subjectindex_print_list_fa:Nn \g_subjectindex_fa_prop \l_subjectindex_fa_keys_seq
+				
+				\int_compare:nNnTF {\l_tmpa_tl} > {1} { \end{multicols} } { }
+		}
+		
+		% --- جدا کردن صفحات در صورت وجود هر دو نمایه ---
+		\bool_if:nT { !\prop_if_empty_p:N \g_subjectindex_fa_prop && !\prop_if_empty_p:N \g_subjectindex_en_prop }
+		{
+			\clearpage
+		}
+		
+		% --- چاپ نمایه انگلیسی ---
+		\prop_if_empty:NF \g_subjectindex_en_prop
+		{
+			\section*{نمایه~انگلیسی}
+			\int_compare:nNnTF {\l_tmpa_tl} > {1} { \begin{multicols}{\l_tmpa_tl} } { }
+				
+				\subjectindex_print_list_en:Nn \g_subjectindex_en_prop \l_subjectindex_en_keys_seq
+				
+				\int_compare:nNnTF {\l_tmpa_tl} > {1} { \end{multicols} } { }
+		}
+	}
+}

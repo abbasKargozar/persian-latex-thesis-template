@@ -1,0 +1,80 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{AIOref}[2026/07/26 v2.3 All-In-One Multilingual Bibliography]
+
+\newcommand{\@aiostyle}{numeric}
+
+\DeclareOption{numeric}{\renewcommand{\@aiostyle}{numeric}}
+\DeclareOption{apa}{\renewcommand{\@aiostyle}{apa}}
+\DeclareOption{ieee}{\renewcommand{\@aiostyle}{ieee}}
+\DeclareOption{harvard}{\renewcommand{\@aiostyle}{authoryear}}
+\DeclareOption{chicago}{\renewcommand{\@aiostyle}{chicago-authordate}}
+\ProcessOptions\relax
+
+% --- تغییر اول: اضافه شدن defernumbers=true ---
+\RequirePackage[backend=biber, style=\@aiostyle, defernumbers=true]{biblatex}
+
+
+% --- ۱. ترجمه عبارات پیش‌فرض ---
+\DefineBibliographyStrings{english}{%
+	andothers = {\ifkeyword{persian}{\rl{\persianfont و همکاران}}{et al\adddot}}%
+}
+
+% --- ۲. تنظیمات فیلدها (URL و تاریخ) ---
+\DeclareFieldFormat{url}{%
+	\ifkeyword{persian}{\rl{\persianfont نشانی اینترنتی}\addcolon\space\lr{\url{#1}}}{\mkbibacro{URL}\addcolon\space\url{#1}}%
+}
+
+\DeclareFieldFormat{urldate}{%
+	\ifkeyword{persian}{\mkbibbrackets{\rl{\persianfont تاریخ بازدید}\addcolon\space#1}}{\mkbibbrackets{visited on\space#1}}%
+}
+
+% --- ۳. اعمال جداکننده‌ها و رفع باگ‌های استایل APA ---
+\AtBeginDocument{%
+	\DeclareDelimFormat*{multinamedelim}{%
+		\ifkeyword{persian}{\addcomma\space}{\addcomma\space}%
+	}
+	
+	\DeclareDelimFormat*{finalnamedelim}{%
+		\ifkeyword{persian}{\addspace\rl{\persianfont و}\addspace}{\finalandcomma\addspace\bibstring{and}\space}%
+	}
+	
+	\DeclareDelimFormat*{finalandcomma}{%
+		\ifkeyword{persian}{}{\addcomma}%
+	}
+	
+	\renewbibmacro*{in:}{%
+		\ifkeyword{persian}{\printtext{\rl{\persianfont در}\space}}{\printtext{in\space}}%
+	}
+}
+
+% --- ۴. ماکروی چاپ کتابنامه ---
+% --- ۴. ماکروی چاپ کتابنامه ---
+\newcommand{\printAIOref}{% 
+	\printbibliography[keyword=persian, title={مراجع فارسی}]
+	
+	\clearpage
+	
+	\begin{latin}
+		% تعریف تیتر به صورت دستی با سایز 16
+		\defbibheading{english_heading}{%
+			\par\vspace*{1cm}
+			{\noindent\fontsize{16}{19.2}\bfseries\selectfont ##1\par}
+			\vspace*{0.5cm}
+		}
+		
+		% اعمال سایز 12 برای متن مراجع
+		\AtNextBibliography{\fontsize{12}{14.4}\selectfont}
+		
+		% --- تغییر: resetnumbers=true حذف شد تا شماره‌گذاری ادامه پیدا کند ---
+		\printbibliography[notkeyword=persian, heading=english_heading, title={References}]
+	\end{latin}
+}
+
+
+
+% --- ۵. دستورات سفارشی ارجاع ---
+\newcommand{\pcite}[2]{(#1، \cite*{#2})}
+\newcommand{\tcite}[2]{#1 (\cite*{#2})}
+\newcommand{\fcite}[1]{\citeauthor{#1} (\cite*{#1})}
+
+\endinput

@@ -1,0 +1,364 @@
+%================================================================================================================
+%																												%
+%														Part One												%
+%																												%
+%================================================================================================================
+
+
+\newcommand{\bsm}[1]{\textbf{{\fontspec{#1} بسم الله الرحمن الرحیم} }}
+
+%================================================================================================================
+%																												%
+%														Part Two												%
+%																												%
+%================================================================================================================
+
+% دستورات این بخش به ترتیب طراحی روی جلد ارائه شده در شیوه نامه تدوین  دانشگاه تهران [نسخه: آبان 1403] لیست شده است. می‌توانید به همین ترتیب با استفاده از محیط titlepage صفحات جلد فارسی و انگلیسی خود را بسازید.	
+
+%=====================================دانشکدگان و دانشکده================================
+\newcommand{\college}[1]{\textbf{دانشکدگان #1}}
+\newcommand{\faculty}[1]{\textbf{دانشکده #1}}
+
+%========================================رشته و گرایش===================================
+\newcommand{\MajorAndfield}[2]{
+	رساله برای دریافت درجه دکتری تخصصی 
+	\lr{PhD}\\
+	رشته #1 
+	گرایش #2
+}
+
+\newcommand{\majorAndField}[2]{
+	پایان‌نامه جهت دریافت درجه کارشناسی ارشد 
+	رشته #1
+	گرایش #2
+}
+
+%========================================عنوان==========================================
+\newcommand{\thesisTitle}[1]{\textbf{#1}}
+
+%========================================نگارنده========================================
+\newcommand{\writer}[1]{نگارنده\\[0.2cm] #1}
+%====================================استاد/اساتید راهنما================================
+\newcommand{\supervisor}[1]{استاد راهنما\\[0.2cm] #1}
+\newcommand{\supervisors}[2]{اساتید راهنما \\[0.2cm] #1 \\ #2}
+%===================================استاد/اساتید مشاور==================================
+\newcommand{\advisor}[1]{استاد مشاور\\[0.2cm] #1}
+\newcommand{\advisors}[2]{اساتید مشاور\\[0.2cm] #1 \\ #2}
+%=================================مشاور(غیر از اساتید)==================================
+\newcommand{\SemiAdvisor}[1]{مشاور\\[0.2cm] #1}
+\newcommand{\SemiAdvisors}[2]{ مشاوران\\[0.2cm] #1 \\ #2}
+
+%==============================تاریخ و  ماه فراغت از تحصیل==============================
+
+\newcommand{\yearAndmonth}[2]{#1 #2}
+
+
+%=====================================================English Cover Commands====================================================
+
+
+%=====================================دانشکدگان و دانشکده================================
+\newcommand{\university}[2]{%
+	\begin{latin}
+		University of Tehran%
+		\if\relax\detokenize{#1}\relax\else\\College of #1\fi%
+		\if\relax\detokenize{#2}\relax\else\\Faculty of #2\fi%
+	\end{latin}%
+}
+
+%========================================رشته و گرایش===================================
+\newcommand{\EnMajorAndField}[2]{
+	\begin{latin}
+	A Thesis Submitted for the Doctor of Philosophy of #1\\[0.2cm]
+	in #2
+	\end{latin}
+}
+
+\newcommand{\EnmajorAndField}[2]{
+	A Dissertation Submitted for the Degree of Master 
+	of #1
+	in #2
+}
+%========================================عنوان==========================================
+\newcommand{\EnThesisTitle}[1]{
+	\begin{latin}
+	\textbf{#1}
+	\end{latin}
+	}
+%========================================نگارنده========================================
+\newcommand{\EnWriter}[1]{
+	\begin{latin}
+	by\\[0.2cm] #1
+	\end{latin}
+	}
+
+%====================================استاد/اساتید راهنما================================
+\newcommand{\EnSupervisor}[1]{
+	\begin{latin}
+	Supervisor\\[0.2cm] #1
+	\end{latin}
+	}
+\newcommand{\EnSupervisors}[2]{
+	\begin{latin}
+	Supervisors\\[0.2cm] #1
+	\\
+	#2
+	\end{latin}
+	}
+%===================================استاد/اساتید مشاور==================================
+\newcommand{\EnAdvisor}[1]{
+	\begin{latin}
+	Advisor\\[0.2cm] #1
+	\end{latin}
+	}
+\newcommand{\EnAdvisors}[2]{
+	\begin{latin}
+	Advisors\\[0.2cm] #1
+	\\
+	#2
+	\end{latin}
+	}
+%=================================مشاور(غیر از اساتید)==================================
+%همان {}EnAdvisor\ و {}{}EnAdvisors\
+
+%==============================تاریخ و  ماه فراغت از تحصیل==============================
+
+\newcommand{\EnYearAndMonth}[2]{
+	\begin{latin}
+	#2 #1
+	\end{latin}
+	}
+%================================================================================================================
+%																												%
+%														Part Three												%
+%																												%
+%================================================================================================================
+% تعریف دستور کلیدواژه برای چکیده فارسی و انگلیسی
+
+\newcommand{\KeyWord}[1]{\textbf{
+کلیدواژه: #1
+	}}
+
+\newcommand{\EnKyword}[1]{
+	\begin{latin}
+		\textbf{Keywords: #1}
+	\end{latin}}
+
+%================================================================================================================
+%																												%
+%														Part Three												%
+%																												%
+%================================================================================================================
+
+% این دستورها سیستم شماره گذاری را از 1.2.3 به 3-2-1 (مطابق شیوه نامه)  تغییر می‌دهند.
+\renewcommand\thesection{\thechapter-\arabic{section}}
+\renewcommand\thesubsection{\thesection-\arabic{subsection}}
+\renewcommand\thesubsubsection{\thesubsection-\arabic{subsubsection}}
+
+\renewcommand\theHsection{\arabic{chapter}.\arabic{section}}
+\renewcommand\theHsubsection{\theHsection.\arabic{subsection}}
+\renewcommand\theHsubsubsection{\theHsubsection.\arabic{subsubsection}}
+
+\renewcommand{\thetable}{\thechapter-\arabic{table}}
+\renewcommand{\thefigure}{\thechapter-\arabic{figure}}
+%================================================================================================================
+%																												%
+%														Part Four												%
+%																												%
+%================================================================================================================
+% این دستور جهت رفع خطای بیرون زدن متن‌های دارای رفرنس از حاشیه‌ها تعریف شده است.
+\newcommand{\Acite}[1]{\begingroup\latinfont\LRE{\cite{#1}}\endgroup\color{black}}
+
+
+%================================================================================================================
+%																												%
+%														Part Five												%
+%																												%
+%================================================================================================================
+%رفع خطای چاپ نشدن شماره گذاری ابجد فهرست مطالب و ... 
+\newcommand{\ShowFirstPageNumber}{
+	\fancypagestyle{plain}{
+		\fancyhf{}
+		\cfoot{\thepage}
+		\renewcommand{\headrulewidth}{0pt}
+	}
+}
+% مخفی کردن شماره اول فصل‌ها
+\newcommand{\HideFirstPageNumber}{
+	\fancypagestyle{plain}{
+		\fancyhf{}
+		\renewcommand{\headrulewidth}{0pt}
+	}
+}
+
+%================================================================================================================
+%																												%
+%														Part Six												%
+%																												%
+%================================================================================================================
+% تبدیل حروف ابجد از آ، ب، ج، د به الف، ب، ج، د [شماره گذرای صفحات]
+\newcommand{\SetAlefAbjad}{
+	\pagenumbering{abjad}
+	\renewcommand{\thepage}{\ifnum\value{page}=1 الف\else\abjad{page}\fi}
+}
+
+%================================================================================================================
+%																												%
+%														Part Six												%
+%																												%
+%================================================================================================================
+% باز تعریف دستور \appendix برای چاب الف به جای آ و همچنین الف-1 به جای الف.1
+\newcommand{\setupAppendices}{
+	% تعریف نام پیوست‌ها و لینک کردن آن به فهرست مطالب
+	\cleardoublepage
+	\phantomsection
+	\addcontentsline{toc}{chapter}{پیوست‌ها}
+	\chapter*{پیوست‌ها}
+	%جایگزین کردن الف با آ
+	\appendix
+	\renewcommand{\chaptername}{پیوست}
+	\renewcommand{\thechapter}{\ifnum\value{chapter}=1 الف\else\abjad{chapter}\fi}
+	% جایگزین کردن خط تیره (-) با نقطه (.) 
+	\renewcommand{\thetable}{\thechapter-\arabic{table}}
+	\renewcommand{\thefigure}{\thechapter-\arabic{figure}}
+}
+%================================================================================================================
+%																												%
+%														Part Seven												%
+%																												%
+%================================================================================================================
+% جهت فرار از تداخل‌ها و خطاهای usepackage{floatrow}\  دو دستور {}{}[]fittable\ و {}{}[]fitfigure\ نوشته شده‌اند.
+% این دو دستور به ترتیب کپشن جدول و تصوریر را با عرض تصویر و جدول هماهنگ می‌کنند.
+\DeclareCaptionLabelSeparator{my-colon-space}{ : }
+
+
+% دستور مخصوص جدول‌ها
+\ExplSyntaxOn
+
+\box_new:N \l__my_fittable_box
+\tl_new:N  \l__my_fittable_cap_tl
+\tl_new:N  \l__my_fittable_lot_tl
+\dim_new:N \l__my_fittable_wd_dim
+
+\NewDocumentEnvironment{fittable}{ O{} m }
+{
+	\tl_set:Nn \l__my_fittable_lot_tl {#1}
+	\tl_set:Nn \l__my_fittable_cap_tl {#2}
+	
+	\begin{lrbox}{\l__my_fittable_box}
+	}
+	{
+	\end{lrbox}
+	
+	% محاسبه عرض باکس برای minipage
+	\dim_set:Nn \l__my_fittable_wd_dim { \box_wd:N \l__my_fittable_box }
+	
+	\par\addvspace{\baselineskip}\noindent
+	\begin{minipage}{\l__my_fittable_wd_dim}
+		% کپشن در یک گروه برای جلوگیری از نشت تنظیمات
+		\group_begin:
+		\captionsetup{labelsep=my-colon-space}
+		\tl_if_blank:VTF \l__my_fittable_lot_tl
+		{ \captionof{table}{\l__my_fittable_cap_tl} }
+		{ \captionof{table}[\l__my_fittable_lot_tl]{\l__my_fittable_cap_tl} }
+		\group_end:
+		
+		\usebox{\l__my_fittable_box}
+	\end{minipage}
+	\par\addvspace{\baselineskip}
+}
+
+\ExplSyntaxOff
+
+
+
+
+
+
+% دستور مخصوص تصویرها
+\ExplSyntaxOn
+
+\box_new:N \l__my_fitfigure_box
+\tl_new:N \l__my_fitfigure_caption_tl
+\tl_new:N \l__my_fitfigure_short_caption_tl
+
+\NewDocumentEnvironment{fitfigure}{ o m +b }
+{
+	\tl_set:Nn \l__my_fitfigure_caption_tl {#2}
+	\IfNoValueTF{#1}
+	{ \tl_clear:N \l__my_fitfigure_short_caption_tl }
+	{ \tl_set:Nn \l__my_fitfigure_short_caption_tl {#1} }
+	
+	\par\addvspace{\baselineskip}
+	\noindent\centering
+	
+	% ذخیره محتوا در varwidth
+	\sbox\l__my_fitfigure_box{
+		\begin{varwidth}{\textwidth}
+			\centering
+			#3
+		\end{varwidth}
+	}
+	
+	% چاپ تصاویر
+	\usebox\l__my_fitfigure_box \\
+	\medskip
+	
+	% چاپ کپشن در یک minipage
+	\begin{minipage}{\wd\l__my_fitfigure_box}
+		\centering
+		\captionsetup{labelsep=my-colon-space}
+		\tl_if_blank:VTF \l__my_fitfigure_short_caption_tl
+		{ \captionof{figure}{\l__my_fitfigure_caption_tl} }
+		{ \captionof{figure}[\l__my_fitfigure_short_caption_tl]{\l__my_fitfigure_caption_tl} }
+	\end{minipage}
+	
+	\par\addvspace{\baselineskip}
+}
+{}
+
+\ExplSyntaxOff
+
+
+%================================================================================================================
+%																												%
+%														Part Seven												%
+%																												%
+%================================================================================================================
+\newcommand{\myrowcolorscode}[2]{%
+	\lr{%
+		\footnotesize\ttfamily
+		\textcolor{red}{\textbackslash rowcolors}%
+		\{2\}\{#1\}\{#2\}%
+	}%
+}
+
+\newcommand{\myrowcolorcode}[1]{%
+	\lr{%
+		\footnotesize\ttfamily
+		\textcolor{red}{\textbackslash rowcolor}%
+		\{#1\}%
+	}%
+}
+
+\newcommand{\mycolourbox}[2]{%
+	\colorbox{#1}{%
+		\rule{0pt}{#2}\hspace{34pt}%
+	}%
+}
+
+\newcommand{\mycolorpreview}[3]{%
+	\begingroup
+	\setlength{\fboxsep}{0pt}%
+	\renewcommand{\arraystretch}{1}%
+	\begin{tabular}{|@{}c@{}|}
+		\hline
+		\mycolourbox{#1}{9pt}\\
+		\hline
+		\mycolourbox{#2}{8pt}\\
+		\hline
+		\mycolourbox{#3}{8pt}\\
+		\hline
+	\end{tabular}%
+	\endgroup
+}
+

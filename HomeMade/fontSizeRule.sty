@@ -1,0 +1,116 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fontSizeRule}[2026/07/27 V1.2 Complete Font Size Rules for Thesis]
+
+% --- ۱. فراخوانی بسته‌های کمکی مورد نیاز ---
+\RequirePackage{titlesec}
+\RequirePackage{caption}
+\RequirePackage{etoolbox}
+\RequirePackage{xepersian}
+\RequirePackage{anyfontsize} % برای رفع هشدارهای نبودن سایز فونت دقیق
+
+% گرفتن یک کپی ثابت از فونت لاتین پایه فقط برای یک بار
+\let\BaseLatinFont\latinfont
+
+% تعریف جدید و ایمن بدون ایجاد حلقه بازگشتی
+\newcommand{\setLocalLatinSize}[2]{%
+	\def\latinfont{\BaseLatinFont\fontsize{#1}{#2}\selectfont}%
+}
+
+% --- ۲. تنظیمات زی‌پرشین ---
+\settextfont[Scale=1]{B Nazanin}
+% تنظیم ضریب پایه برای متن اصلی (با فرض اینکه متن اصلی 14pt است، ضریب 0.857 آن را 12pt می‌کند)
+\setlatintextfont[Scale=0.857]{Times New Roman}
+
+% --- تنظیم سایز پایه متن اصلی (متن عادی) ---
+% تعریف متغیر منطقی برای جلوگیری از حلقه بی‌نهایت
+\newif\if@innormalsize
+
+\renewcommand{\normalsize}{%
+	\if@innormalsize\else
+	\@innormalsizetrue % فعال‌سازی قفل
+	
+	\@setfontsize\normalsize\@xivpt{16.8}% سایز ۱۴ فارسی با فاصله خطوط ۱۶.۸
+	\abovedisplayskip 12\p@ \@plus3\p@ \@minus7\p@
+	\abovedisplayshortskip \z@ \@plus3\p@
+	\belowdisplayshortskip 6.5\p@ \@plus3.5\p@ \@minus3\p@
+	\belowdisplayskip \abovedisplayskip
+	\let\@listi\@listI
+	
+	% تنظیم سایز لاتین روی ۱۲ (مستقل از ضریب کلی)
+	\setLocalLatinSize{12pt}{14.4pt}%
+	
+	\@innormalsizefalse % آزادسازی قفل
+	\fi
+}
+
+% --- ۳. تنظیمات عناوین فصل‌ها و بخش‌ها ---
+% فرمول: \fontsize{fa_size}{fa_skip} ... \setLocalLatinSize{en_size}{en_skip}
+
+\titleformat{\chapter}[display]
+{\normalfont\fontsize{18}{21.6}\bfseries\selectfont\setLocalLatinSize{16}{19.2}}
+{\chaptertitlename\ \thechapter}{20pt}{\fontsize{18}{21.6}\bfseries\selectfont}
+
+\titleformat{\section}
+{\normalfont\fontsize{16}{19.2}\bfseries\selectfont\setLocalLatinSize{14}{16.8}}{\thesection}{1em}{}
+
+\titleformat{\subsection}
+{\normalfont\fontsize{15}{18}\bfseries\selectfont\setLocalLatinSize{13}{15.6}}{\thesubsection}{1em}{}
+
+\titleformat{\subsubsection}
+{\normalfont\fontsize{14}{16.8}\bfseries\selectfont\setLocalLatinSize{12}{14.4}}{\thesubsubsection}{1em}{}
+
+% --- ۴. زیرنویس صفحه (Footnote) ---
+% فارسی ۱۱، انگلیسی ۱۰
+\renewcommand{\footnotesize}{%
+	\fontsize{11}{13.2}\selectfont
+	\setLocalLatinSize{10}{12}%
+}
+% --- ۵. کپشن جدول‌ها و شکل‌ها ---
+% فونت لیبل (کلمه "جدول ۱-۲"): فارسی ۱۵، انگلیسی ۱۳، بولد
+\DeclareCaptionFont{thesisCaptionLabel}{\fontsize{15}{18}\bfseries\selectfont\setLocalLatinSize{13}{15.6}}
+
+% فونت متن توضیحات: فارسی ۱۴، انگلیسی ۱۲، معمولی (regular/mdseries)
+\DeclareCaptionFont{thesisCaptionText}{\fontsize{14}{16.8}\mdseries\selectfont\setLocalLatinSize{12}{14.4}}
+
+\captionsetup{
+	labelfont=thesisCaptionLabel, 
+	textfont=thesisCaptionText    
+}
+
+% --- ۶. تنظیمات محیط‌های خاص ---
+\AtBeginEnvironment{abstract}{%
+	\fontsize{14}{16.8}\selectfont
+	\setLocalLatinSize{12}{14.4}%
+}
+
+\AtBeginEnvironment{tabular}{%
+	\fontsize{15}{18}\selectfont
+	\setLocalLatinSize{13}{15.6}%
+}
+% --- ۷. تنظیمات مراجع (References برای biblatex/biber) ---
+% فارسی ۱۴، انگلیسی ۱۲
+\AtBeginDocument{%
+	\@ifpackageloaded{biblatex}{%
+		\renewcommand{\bibfont}{\fontsize{14}{16.8}\selectfont\setLocalLatinSize{12}{14.4}}
+	}{%
+		% اگر از biblatex استفاده نشد (حالت پیش‌فرض)
+		\AtBeginEnvironment{thebibliography}{%
+			\fontsize{14}{16.8}\selectfont
+			\setLocalLatinSize{12}{14.4}%
+		}%
+	}%
+}
+% انتقال بررسی tabularx به زمان شروع داکیومنت
+\AtBeginDocument{%
+	\@ifpackageloaded{tabularx}{%
+		\AtBeginEnvironment{tabularx}{%
+			\fontsize{14}{16.8}\selectfont
+			\setLocalLatinSize{12}{14.4}%
+		}%
+	}{}%
+}
+
+\AtBeginEnvironment{thebibliography}{%
+	\fontsize{14}{16.8}\selectfont
+	\setLocalLatinSize{12}{14.4}%
+}
