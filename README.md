@@ -43,7 +43,7 @@ If you use Garnet in your thesis or research project, please cite:
 @misc{garnet_template,
   author       = {Kargozar, Abbas},
   title        = {Persian LaTeX Thesis Template (Garnet)},
-  year         = {2024},
+  year         = {2026},
   doi          = {10.5281/zenodo.21812519},
   url          = {https://doi.org/10.5281/zenodo.21812519}
 }```
